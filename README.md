@@ -19,3 +19,7 @@
 - [AGENTS](AGENTS.md)
 
 История: [PFT-v2 PR #104](https://github.com/Egortex/PFT-v2/pull/104), [Issue #105](https://github.com/Egortex/PFT-v2/issues/105).
+
+## Детальное проектирование
+- [Структура монорепозитория](docs/REPOSITORY_STRUCTURE.md)
+- [Roadmap реализации: 12 компонентов](docs/IMPLEMENTATION_ROADMAP.md)
