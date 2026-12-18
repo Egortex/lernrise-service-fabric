@@ -29,7 +29,7 @@
 P0: рабочий локальный SDK и измеренный HTTP pilot. P1: расширенная resilience, identity, registry prototype, topology и AMQP. P2: config/policy/control plane при обосновании. P3: исследования, не обязательная реализация. Все исходные 12 направлений сохранены. Registry production не является P0. Deadline и базовый backpressure входят в P0, расширенные механизмы в P1.
 
 ## Уточнение #3
-Первичные измерения выполнены 18.12.2026 (commit b9b20ed, комментарий #3). #17 — одинаковый read-only handler/payload, конкурентный и soak benchmark, raw evidence, согласованные бюджеты. #16 — сравнение LSF с этим baseline. #3 закрыта; #4 следующая, #17 параллельно. Разные handlers не доказывают чистый transport overhead.
+Первичные измерения выполнены 18.12.2026 (commit b9b20ed, комментарий #3). #4 завершена (commit c466430); #17 — одинаковый read-only handler/payload, конкурентный и soak benchmark, raw evidence, согласованные бюджеты. #16 — сравнение LSF с этим baseline. #3 и #4 закрыты; #17 выполняется параллельно с последующим этапом #12. Разные handlers не доказывают чистый transport overhead.
 
 ```mermaid
 flowchart TD
@@ -328,6 +328,6 @@ Compare HTTP/gRPC; wire spec framing/version/limits/serialization/correlation/ca
 
 Issue #3 остается закрытой. Issue #17 предназначена для расширенного сопоставимого benchmark, который ещё предстоит выполнить. Это сохраняет последовательность разработки без создания дублирующей задачи.
 
-**Начинать разработку LSF можно с Issue #4.** Отсутствие расширенных нагрузочных измерений не блокирует реализацию ядра. Однако выпуск v0.1.0 блокируется до прохождения #16 с evidence из #17. Production требует отдельного security gate и approval.
+**Core/SDK из Issue #4 завершён. Следующий критический этап — Issue #12; Issue #17 выполняется параллельно.** Отсутствие расширенных нагрузочных измерений не блокирует discovery/routing. Однако выпуск v0.1.0 блокируется до прохождения #16 с evidence из #17. Production требует отдельного security gate и approval.
 
 Данный PR содержит документацию, а не реализацию SDK; новые нагрузочные тесты в рамках этого PR не проводились.
