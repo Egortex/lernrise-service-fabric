@@ -1,3 +1,6 @@
+
+> Актуальный порядок и scope после baseline review: [EXECUTION_PLAN](EXECUTION_PLAN.md), [RELEASE_V0_1](RELEASE_V0_1.md). Исходный roadmap ниже сохранен как историческая карта направлений; при расхождении действует новый план после утверждения PR. AMQP и production registry не входят в обязательный v0.1.
+
 # Roadmap
 | Версия | Результат | Gate |
 |---|---|---|
