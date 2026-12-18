@@ -18,7 +18,6 @@
 - [ADR 0001](docs/adr/0001-sdk-first.md)
 - [AGENTS](AGENTS.md)
 
-История: [PFT-v2 PR #104](https://github.com/Egortex/PFT-v2/pull/104), [Issue #105](https://github.com/Egortex/PFT-v2/issues/105).
 
 ## Детальное проектирование
 - [Структура монорепозитория](docs/REPOSITORY_STRUCTURE.md)
@@ -224,9 +223,3 @@ flowchart TB
 | 85 | Distributed Locks | — | ◇ Перспектива |
 | 86 | Fencing Tokens | — | ◇ Перспектива |
 | 87 | Saga Orchestration | — | ◇ Перспектива |
-
-## Release Gate v0.1.0
-
-Критический путь: #4 → #12 → #5 → #7 → #16; #17 выполняется параллельно. Первичные измерения #3 не заменяют сопоставимый benchmark. Перед выпуском: чистая сборка, CI, рабочий HTTP RPC между процессами, discovery, validation, typed errors, deadline/cancellation, bounded concurrency, отсутствие скрытых retry, сквозная трассировка и изоляция отказа exporter, fault/load/soak tests, сравнение с baseline, graceful shutdown, документация, CHANGELOG, rollback и отчет Go/No-Go. Бюджеты производительности согласуются до сравнительных измерений.
-
-Связанные решения: [Issue #3](https://github.com/Egortex/lernrise-service-fabric/issues/3), [PR #20](https://github.com/Egortex/lernrise-service-fabric/pull/20). Исследовательские возможности не блокируют стабильный v1.0; их реализация требует отдельных ADR и доказанной необходимости.
