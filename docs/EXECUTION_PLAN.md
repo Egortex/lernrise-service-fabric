@@ -280,3 +280,54 @@ Compare HTTP/gRPC; wire spec framing/version/limits/serialization/correlation/ca
 - [ ] Контракты, README, ограничения, воспроизводимые тесты и CI evidence.
 - [ ] Негативные сценарии, rollback, отдельный PR; production только после approval.
 
+
+
+## Сводное пояснение к PR #20 — полный результат повторного рассмотрения Issue #3
+
+Первичные числовые измерения HTTP и AMQP уже проведены 18 декабря 2026 года. В первоначальном плане ошибочно предполагалось, что они отсутствуют.
+
+### Результаты измерений Direct HTTP vs Existing AMQP RPC
+
+| Метрика | HTTP | AMQP |
+|---|---:|---:|
+| p50 | 1,134 мс | 9,405 мс |
+| p95 | 5,602 мс | 15,833 мс |
+| p99 | 13,051 мс | 19,681 мс |
+| Средняя | 1,945 мс | 10,137 мс |
+| Минимум | 0,574 мс | 5,771 мс |
+| Максимум | 26,764 мс | 61,635 мс |
+
+30 прогревочных и 300 последовательных запросов. Node.js v22.21.1, Docker Engine 26.1.4.
+
+Источник: [комментарий с результатами измерений в Issue #3](https://github.com/Egortex/lernrise-service-fabric/issues/3#issuecomment-7842926078).
+
+По медиане HTTP оказался быстрее примерно в 8,3 раза, однако это **не строгое сравнение транспортов**: HTTP обращался к корневому endpoint, а AMQP вызывал существующий обработчик myAvailableTests. Нельзя приписывать всю разницу транспорту.
+
+Поэтому Issue #17 посвящена не повторению уже проведённого исследования, а подготовке воспроизводимого benchmark с одинаковыми обработчиками, payload, конкурентной нагрузкой и длительным soak-тестированием. AMQP измеряется отдельным сценарием с учетом его семантики; недоступность AMQP не блокирует HTTP baseline.
+
+### Что содержится в PR
+
+| Документ | Назначение |
+|---|---|
+| [EXECUTION_PLAN.md](EXECUTION_PLAN.md) | Детализация этапов P0–P3, зависимости, Definition of Done, критический путь |
+| [RELEASE_V0_1.md](RELEASE_V0_1.md) | Матрица функциональности, структура пакетов, пример API, 17 критериев готовности |
+| [PFT_V2_BASELINE.md](PFT_V2_BASELINE.md) | Фактические результаты измерений из коммита b9b20ed |
+
+### Скорректированный порядок разработки
+
+| Этап | Issue | Задача | Статус на 18.12.2026 |
+|---|---|---|---|
+| 00 | [#1](https://github.com/Egortex/lernrise-service-fabric/issues/1) | Архитектурный фундамент | Завершён |
+| 01 | [#3](https://github.com/Egortex/lernrise-service-fabric/issues/3) | Инвентаризация и первичные измерения | Завершён |
+| 02 | [#4](https://github.com/Egortex/lernrise-service-fabric/issues/4) | Core Contracts и TypeScript SDK | Следующая |
+| 03 | [#17](https://github.com/Egortex/lernrise-service-fabric/issues/17) | Сопоставимый benchmark | Параллельно |
+| 04 | [#12](https://github.com/Egortex/lernrise-service-fabric/issues/12) | Discovery и Routing | Ожидает |
+| 05 | [#5](https://github.com/Egortex/lernrise-service-fabric/issues/5) | HTTP Transport и NestJS Adapter | Ожидает |
+| 06 | [#7](https://github.com/Egortex/lernrise-service-fabric/issues/7) | OpenTelemetry | Ожидает |
+| 07 | [#16](https://github.com/Egortex/lernrise-service-fabric/issues/16) | Release Gate | Ожидает |
+
+Issue #3 остается закрытой. Issue #17 предназначена для расширенного сопоставимого benchmark, который ещё предстоит выполнить. Это сохраняет последовательность разработки без создания дублирующей задачи.
+
+**Начинать разработку LSF можно с Issue #4.** Отсутствие расширенных нагрузочных измерений не блокирует реализацию ядра. Однако выпуск v0.1.0 блокируется до прохождения #16 с evidence из #17. Production требует отдельного security gate и approval.
+
+Данный PR содержит документацию, а не реализацию SDK; новые нагрузочные тесты в рамках этого PR не проводились.
