@@ -5,7 +5,7 @@
 |---|---|---|---|---|
 | 00 | [#1](https://github.com/Egortex/lernrise-service-fabric/issues/1) | DONE | Foundation | — |
 | 01 | [#3](https://github.com/Egortex/lernrise-service-fabric/issues/3) | DONE | Inventory | 1 |
-| 02 | [#4](https://github.com/Egortex/lernrise-service-fabric/issues/4) | P0 | Core + SDK | 3 |
+| 02 | [#4](https://github.com/Egortex/lernrise-service-fabric/issues/4) | DONE | Core + SDK | 3 |
 | 03 | [#17](https://github.com/Egortex/lernrise-service-fabric/issues/17) | P0 | Comparable benchmark baseline | 3; parallel 4 |
 | 04 | [#12](https://github.com/Egortex/lernrise-service-fabric/issues/12) | P0 | Discovery + Routing | 4 |
 | 05 | [#5](https://github.com/Egortex/lernrise-service-fabric/issues/5) | P0 | HTTP + NestJS pilot | 4,12 |
@@ -48,10 +48,10 @@ flowchart TD
 Создать pnpm workspace, core/sdk/testing, CI lint/typecheck/build/test. Определить versioned envelope, service/method, requestId, correlation, deadline, transport/resolver SPI, runtime schemas, typed errors (invalid, unavailable, deadline, cancelled, overloaded, internal). Реализовать client/server dispatch, lifecycle, AbortSignal, bounded admission с освобождением слотов в finally, in-memory transport. Публичный API через exports, без NestJS и сетевых зависимостей core. Unit/contract: invalid payload, unknown method, cancellation, timeout, saturation, no hidden retry, concurrent calls, shutdown. Идеал: два in-memory сервиса через типизированный API, сборка чистого checkout, README с примером.
 
 #### Definition of Done
-- [ ] Выполнены требования выше (для закрытых исторических задач — см. evidence, не новый gate).
-- [ ] Документированы публичные контракты, ограничения и способ воспроизведения.
-- [ ] Для реализации: unit/contract/integration tests по применимости, CI evidence, негативные сценарии, rollback.
-- [ ] PR связан с issue; не менять production PFT без отдельного approval.
+- [x] Выполнены требования выше: framework-agnostic Core/SDK реализован в `c466430`.
+- [x] Публичные контракты, ограничения, воспроизведение и rollback документированы в `README.md`.
+- [x] Unit/contract tests и CI evidence: invalid payload, unknown method, cancellation, deadline, saturation, no retry и shutdown.
+- [x] PR #20 связан с issue #4; production PFT не менялся.
 
 
 
@@ -319,7 +319,7 @@ Compare HTTP/gRPC; wire spec framing/version/limits/serialization/correlation/ca
 |---|---|---|---|
 | 00 | [#1](https://github.com/Egortex/lernrise-service-fabric/issues/1) | Архитектурный фундамент | Завершён |
 | 01 | [#3](https://github.com/Egortex/lernrise-service-fabric/issues/3) | Инвентаризация и первичные измерения | Завершён |
-| 02 | [#4](https://github.com/Egortex/lernrise-service-fabric/issues/4) | Core Contracts и TypeScript SDK | Следующая |
+| 02 | [#4](https://github.com/Egortex/lernrise-service-fabric/issues/4) | Core Contracts и TypeScript SDK | Завершён (`c466430`) |
 | 03 | [#17](https://github.com/Egortex/lernrise-service-fabric/issues/17) | Сопоставимый benchmark | Параллельно |
 | 04 | [#12](https://github.com/Egortex/lernrise-service-fabric/issues/12) | Discovery и Routing | Ожидает |
 | 05 | [#5](https://github.com/Egortex/lernrise-service-fabric/issues/5) | HTTP Transport и NestJS Adapter | Ожидает |

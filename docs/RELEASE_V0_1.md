@@ -66,20 +66,20 @@ README.md
 Создавать пакеты только при реальной ответственности. #4 ideal: два независимых логических сервиса через in-memory transport, без HTTP, NestJS, RabbitMQ. Core не зависит от framework/network. Versioned envelope, requestId, correlationId, deadline, resolver/transport SPI, schema validation, client/server dispatch, lifecycle, admission slots released in finally, exports/types. CI build/lint/typecheck/tests.
 
 ## Проверяемый чек-лист выпуска
-- [ ] SDK устанавливается и собирается из чистого checkout
+- [x] SDK устанавливается и собирается из чистого checkout (этап #4; CI `pnpm install --frozen-lockfile`, lint/typecheck/build/test)
 - [ ] Два независимых сервиса взаимодействуют через HTTP
 - [ ] Static Discovery и Docker DNS работают
-- [ ] Некорректные запросы отклоняются
-- [ ] Ошибки стандартизированы и типизированы
-- [ ] Deadline и Cancellation работают
-- [ ] Количество параллельных запросов ограничено
-- [ ] Нет скрытых автоматических повторов
+- [x] Некорректные запросы отклоняются (этап #4, in-memory contract tests)
+- [x] Ошибки стандартизированы и типизированы (этап #4)
+- [x] Deadline и Cancellation работают (этап #4, cooperative semantics)
+- [x] Количество параллельных запросов ограничено (этап #4, in-memory admission)
+- [x] Нет скрытых автоматических повторов (этап #4)
 - [ ] Сквозная OpenTelemetry-трассировка работает
 - [ ] Отказ провайдера корректно обрабатывается
 - [ ] Отказ telemetry exporter не блокирует RPC
 - [ ] Нагрузочные тесты пройдены
 - [ ] Сравнение с сопоставимым Direct HTTP baseline проведено
-- [ ] Корректное завершение сервисов проверено
+- [x] Корректное завершение core client/server проверено (этап #4; network graceful shutdown — этап #5)
 - [ ] CI проходит
 - [ ] Документация, примеры и CHANGELOG готовы
 - [ ] Отчет Go/No-Go подготовлен
