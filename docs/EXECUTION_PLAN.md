@@ -36,3 +36,137 @@ flowchart TD
  A["#4 Core SDK"] --> B["#12 Discovery"] --> C["#5 HTTP NestJS"] --> D["#7 Telemetry"] --> E["#16 Release gate"] --> F["v0.1.0"]
  G["#17 Comparable baseline"] --> E
 ```
+
+## Детализация этапов P0 и P1
+### #4 — [02] P0: Core Contracts и TypeScript SDK
+#### Этап 02 · P0
+
+#### Цель и зависимости
+#3
+
+#### Технические задачи и ожидаемый результат
+Создать pnpm workspace, core/sdk/testing, CI lint/typecheck/build/test. Определить versioned envelope, service/method, requestId, correlation, deadline, transport/resolver SPI, runtime schemas, typed errors (invalid, unavailable, deadline, cancelled, overloaded, internal). Реализовать client/server dispatch, lifecycle, AbortSignal, bounded admission с освобождением слотов в finally, in-memory transport. Публичный API через exports, без NestJS и сетевых зависимостей core. Unit/contract: invalid payload, unknown method, cancellation, timeout, saturation, no hidden retry, concurrent calls, shutdown. Идеал: два in-memory сервиса через типизированный API, сборка чистого checkout, README с примером.
+
+#### Definition of Done
+- [ ] Выполнены требования выше (для закрытых исторических задач — см. evidence, не новый gate).
+- [ ] Документированы публичные контракты, ограничения и способ воспроизведения.
+- [ ] Для реализации: unit/contract/integration tests по применимости, CI evidence, негативные сценарии, rollback.
+- [ ] PR связан с issue; не менять production PFT без отдельного approval.
+
+
+
+### #17 — [03] P0: Исходный HTTP/AMQP baseline
+Первичные измерения уже выполнены; остаток задачи — сопоставимый benchmark.
+#### Этап 03 · P0
+
+#### Цель и зависимости
+#3; параллельно #4
+
+#### Технические задачи и ожидаемый результат
+Создать воспроизводимый benchmark harness, direct HTTP read-only endpoint с тем же payload/handler, что будущий LSF. Зафиксировать SHA, Node, CPU/RAM, warmup, длительность, concurrency, число повторов, p50/p95/p99, throughput, errors, RSS/CPU. До сравнения согласовать latency/throughput/resource budgets. RMQ request/reply измерять отдельным сценарием с отдельной семантикой; если недоступен, документировать blocker, не блокировать HTTP baseline. Сохранить команды, raw JSON/CSV и отчет. Не менять PFT production.
+
+#### Definition of Done
+- [ ] Выполнены требования выше (для закрытых исторических задач — см. evidence, не новый gate).
+- [ ] Документированы публичные контракты, ограничения и способ воспроизведения.
+- [ ] Для реализации: unit/contract/integration tests по применимости, CI evidence, негативные сценарии, rollback.
+- [ ] PR связан с issue; не менять production PFT без отдельного approval.
+
+
+
+### #12 — [04] P0: Service Discovery и Routing
+#### Этап 04 · P0
+
+#### Цель и зависимости
+#4
+
+#### Технические задачи и ожидаемый результат
+Static resolver и Docker DNS adapter, logical names, bounded TTL cache, invalidation, round-robin для нескольких endpoints, readiness отдельно от DNS. Resolver SPI без обязательного registry. Тесты unknown service, expiry, address change, concurrent lookup, cache bound, unhealthy endpoint. Не повторять отправленный RPC при failover. Идеал: смена адреса без изменения бизнес-кода.
+
+#### Definition of Done
+- [ ] Выполнены требования выше (для закрытых исторических задач — см. evidence, не новый gate).
+- [ ] Документированы публичные контракты, ограничения и способ воспроизведения.
+- [ ] Для реализации: unit/contract/integration tests по применимости, CI evidence, негативные сценарии, rollback.
+- [ ] PR связан с issue; не менять production PFT без отдельного approval.
+
+
+
+### #5 — [05] P0: HTTP Transport и NestJS Adapter — локальный пилот
+#### Этап 05 · P0
+
+#### Цель и зависимости
+#4, #12
+
+#### Технические задачи и ожидаемый результат
+Реализовать HTTP JSON transport client/server, validation, body limits, connection reuse, deadline/cancellation, typed error mapping; NestJS DI/module/decorator или эквивалентный API и graceful shutdown. Два локальных example-сервиса с health/version, без БД и RabbitMQ. Compose или воспроизводимый запуск, smoke/integration tests: success, malformed, unavailable, timeout, overload, restart, shutdown. PFT micro_test только после явного approval, без изменения RMQ. AMQP вынесен в отдельную задачу. Закрытие означает готовность локального пилота, а не benchmark/release; #16 проверяет его после завершения.
+
+#### Definition of Done
+- [ ] Выполнены требования выше (для закрытых исторических задач — см. evidence, не новый gate).
+- [ ] Документированы публичные контракты, ограничения и способ воспроизведения.
+- [ ] Для реализации: unit/contract/integration tests по применимости, CI evidence, негативные сценарии, rollback.
+- [ ] PR связан с issue; не менять production PFT без отдельного approval.
+
+
+
+### #7 — [06] P0: OpenTelemetry и Trace Context
+#### Этап 06 · P0
+
+#### Цель и зависимости
+#4, #5
+
+#### Технические задачи и ожидаемый результат
+Инструментировать client/server spans, W3C traceparent/tracestate, correlation ID, duration/error metrics, structured log correlation. Ограничить cardinality, очереди и sampling; exporter failure не блокирует RPC. Проверить parent-child spans двух сервисов, malformed context, no secrets, collector outage. Интеграция с Prometheus/Winston/Loki без дублирования. Dashboard вынесен отдельно.
+
+#### Definition of Done
+- [ ] Выполнены требования выше (для закрытых исторических задач — см. evidence, не новый gate).
+- [ ] Документированы публичные контракты, ограничения и способ воспроизведения.
+- [ ] Для реализации: unit/contract/integration tests по применимости, CI evidence, негативные сценарии, rollback.
+- [ ] PR связан с issue; не менять production PFT без отдельного approval.
+
+
+
+### #16 — [07] P0: Валидация пилота и release gate v0.1.0
+#### Этап 07 · P0
+
+#### Цель и зависимости
+#17, #5, #7
+
+#### Технические задачи и ожидаемый результат
+Сравнить одинаковые direct HTTP и LSF сценарии на одной среде; повторные прогоны, p50/p95/p99, throughput, CPU/RSS, errors, in-flight, soak, saturation. Проверить бюджеты #17, rollback, clean install, build, unit/contract/integration, docs и changelog. Не считать timeout доказательством отсутствия эффекта. Go/no-go с raw results; при провале исправить и повторить. Выпустить v0.1.0 только после gate и approval; локальный developer preview, не production.
+
+#### Definition of Done
+- [ ] Выполнены требования выше (для закрытых исторических задач — см. evidence, не новый gate).
+- [ ] Документированы публичные контракты, ограничения и способ воспроизведения.
+- [ ] Для реализации: unit/contract/integration tests по применимости, CI evidence, негативные сценарии, rollback.
+- [ ] PR связан с issue; не менять production PFT без отдельного approval.
+
+
+
+### #6 — [08] P1: Resilience — Backpressure, Bulkhead, Circuit Breaker
+#### Этап 08 · P1
+
+#### Цель и зависимости
+#4, #5
+
+#### Технические задачи и ожидаемый результат
+Расширить admission по destination, bounded queue/bytes, breaker closed/open/half-open, drain, deadline propagation, retry opt-in только для безопасных операций с jitter и общим бюджетом. Тесты fairness, saturation, recovery, timeout, memory bound, graceful shutdown, fault injection. Идеал: отказ одного provider не истощает остальные ресурсы; метрики состояния и документация defaults.
+
+#### Definition of Done
+- [ ] Выполнены требования выше (для закрытых исторических задач — см. evidence, не новый gate).
+- [ ] Документированы публичные контракты, ограничения и способ воспроизведения.
+- [ ] Для реализации: unit/contract/integration tests по применимости, CI evidence, негативные сценарии, rollback.
+- [ ] PR связан с issue; не менять production PFT без отдельного approval.
+
+
+
+### #8 — [09] P1: Workload Identity через SSO
+#### Цель и зависимости
+#4, #5
+
+#### Технические задачи и ожидаемый результат
+Client Credentials provider, single-flight refresh, JWKS/signature/issuer/audience/expiry/scopes, source binding, deny by default, rotation; ADR trust model. Negative tests forged/expired/wrong audience, IdP outage. Production gate; no user JWT.
+
+#### Definition of Done
+- [ ] Реализованы требования или оформлен обоснованный go/no-go для исследования.
+- [ ] Контракты, README, ограничения, воспроизводимые тесты и CI evidence.
+- [ ] Негативные сценарии, rollback, отдельный PR; production только после approval.
+
