@@ -6,7 +6,7 @@
 | 00 | [#1](https://github.com/Egortex/lernrise-service-fabric/issues/1) | DONE | Foundation | — |
 | 01 | [#3](https://github.com/Egortex/lernrise-service-fabric/issues/3) | DONE | Inventory | 1 |
 | 02 | [#4](https://github.com/Egortex/lernrise-service-fabric/issues/4) | P0 | Core + SDK | 3 |
-| 03 | [#17](https://github.com/Egortex/lernrise-service-fabric/issues/17) | P0 | Direct baseline | 3; parallel 4 |
+| 03 | [#17](https://github.com/Egortex/lernrise-service-fabric/issues/17) | P0 | Comparable benchmark baseline | 3; parallel 4 |
 | 04 | [#12](https://github.com/Egortex/lernrise-service-fabric/issues/12) | P0 | Discovery + Routing | 4 |
 | 05 | [#5](https://github.com/Egortex/lernrise-service-fabric/issues/5) | P0 | HTTP + NestJS pilot | 4,12 |
 | 06 | [#7](https://github.com/Egortex/lernrise-service-fabric/issues/7) | P0 | OpenTelemetry | 4,5 |
@@ -27,3 +27,12 @@
 
 ## Фазы
 P0: рабочий локальный SDK и измеренный HTTP pilot. P1: расширенная resilience, identity, registry prototype, topology и AMQP. P2: config/policy/control plane при обосновании. P3: исследования, не обязательная реализация. Все исходные 12 направлений сохранены. Registry production не является P0. Deadline и базовый backpressure входят в P0, расширенные механизмы в P1.
+
+## Уточнение #3
+Первичные измерения выполнены 18.12.2026 (commit b9b20ed, комментарий #3). #17 — одинаковый read-only handler/payload, конкурентный и soak benchmark, raw evidence, согласованные бюджеты. #16 — сравнение LSF с этим baseline. #3 закрыта; #4 следующая, #17 параллельно. Разные handlers не доказывают чистый transport overhead.
+
+```mermaid
+flowchart TD
+ A["#4 Core SDK"] --> B["#12 Discovery"] --> C["#5 HTTP NestJS"] --> D["#7 Telemetry"] --> E["#16 Release gate"] --> F["v0.1.0"]
+ G["#17 Comparable baseline"] --> E
+```
