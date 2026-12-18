@@ -170,3 +170,113 @@ Client Credentials provider, single-flight refresh, JWKS/signature/issuer/audien
 - [ ] Контракты, README, ограничения, воспроизводимые тесты и CI evidence.
 - [ ] Негативные сценарии, rollback, отдельный PR; production только после approval.
 
+
+## Остальные этапы P1–P3
+### #11 — [10] P1: Service Registry + Heartbeat — прототип
+#### Цель и зависимости
+#4, #12
+
+#### Технические задачи и ожидаемый результат
+Registry SPI, register/renew/deregister, TTL, generation, stale rejection, deterministic clock, concurrent registration and restart tests. In-memory prototype; not mandatory for pilot. Generation is not fencing. Production after #9.
+
+#### Definition of Done
+- [ ] Реализованы требования или оформлен обоснованный go/no-go для исследования.
+- [ ] Контракты, README, ограничения, воспроизводимые тесты и CI evidence.
+- [ ] Негативные сценарии, rollback, отдельный PR; production только после approval.
+
+
+
+### #18 — [11] P1: Service Topology Dashboard
+#### Цель и зависимости
+#7
+
+#### Требования и Definition of Done
+Построить observed service graph из spans/metrics, nodes/edges, RPS/errors/latency/health, временное окно и bounded cardinality. Не выдавать отсутствие spans за отсутствие связи. Dashboard с фильтрами, empty/stale states, access control. Тесты synthetic traces, exporter outage, high cardinality; demo двух сервисов.
+
+#### Артефакты
+Код, README/example, тесты, CI evidence, ограничения и rollback.
+
+#### Связь
+План v0.1 и последующих релизов; #2.
+
+### #19 — [12] P1: AMQP Transport Adapter
+#### Цель и зависимости
+#4, #5
+
+#### Требования и Definition of Done
+Отдельный adapter для RabbitMQ: event envelope, publisher confirms, ACK/NACK, bounded prefetch, reconnect, DLQ policy, idempotency contract, trace propagation. Не менять PFT queues; at-least-once при соответствующей конфигурации, не exactly-once. Integration tests broker restart, duplicate, redelivery, poison message, shutdown. Документировать RPC vs events и outbox/inbox как отдельный паттерн.
+
+#### Артефакты
+Код, README/example, тесты, CI evidence, ограничения и rollback.
+
+#### Связь
+План v0.1 и последующих релизов; #2.
+
+### #13 — [13] P2: Dynamic Configuration
+#### Цель и зависимости
+#4
+
+#### Технические задачи и ожидаемый результат
+Schema/version, snapshot, atomic local apply, last-known-good TTL, rollback, audit, watch/reconnect. Tests invalid/out-of-order config, partial update, outage. No secrets in public config.
+
+#### Definition of Done
+- [ ] Реализованы требования или оформлен обоснованный go/no-go для исследования.
+- [ ] Контракты, README, ограничения, воспроизводимые тесты и CI evidence.
+- [ ] Негативные сценарии, rollback, отдельный PR; production только после approval.
+
+
+
+### #14 — [14] P2: Policy Engine
+#### Цель и зависимости
+#8, #13
+
+#### Технические задачи и ожидаемый результат
+Principal/action/resource/context, deny by default, versioned rules, deterministic decisions, audit, cache invalidation, fail closed. Compare OPA, ADR; tests deny precedence, stale rules, cross-tenant access.
+
+#### Definition of Done
+- [ ] Реализованы требования или оформлен обоснованный go/no-go для исследования.
+- [ ] Контракты, README, ограничения, воспроизводимые тесты и CI evidence.
+- [ ] Негативные сценарии, rollback, отдельный PR; production только после approval.
+
+
+
+### #9 — [15] P2: Distributed Control Plane — ADR и условная реализация
+#### Цель и зависимости
+#11, #13, #14
+
+#### Технические задачи и ожидаемый результат
+Compare Docker DNS/Consul/KV; justify need. Registry/config/policy APIs, leases, consensus/storage ADR, partitions, recovery, auth, backup, observability. Implement only after approval. Data plane not synchronously dependent.
+
+#### Definition of Done
+- [ ] Реализованы требования или оформлен обоснованный go/no-go для исследования.
+- [ ] Контракты, README, ограничения, воспроизводимые тесты и CI evidence.
+- [ ] Негативные сценарии, rollback, отдельный PR; production только после approval.
+
+
+
+### #10 — [16] P3: Distributed Runtime — исследование
+#### Цель и зависимости
+#9 или отдельное обоснование
+
+#### Технические задачи и ожидаемый результат
+Compare Temporal and schedulers; durable state, retry, idempotency, cancellation, ownership, recovery. ADR, go/no-go, experiment only if justified; no exactly-once.
+
+#### Definition of Done
+- [ ] Реализованы требования или оформлен обоснованный go/no-go для исследования.
+- [ ] Контракты, README, ограничения, воспроизводимые тесты и CI evidence.
+- [ ] Негативные сценарии, rollback, отдельный PR; production только после approval.
+
+
+
+### #15 — [17] P3: Custom Communication Protocol — исследование
+#### Цель и зависимости
+#4, #5, #16
+
+#### Технические задачи и ожидаемый результат
+Compare HTTP/gRPC; wire spec framing/version/limits/serialization/correlation/cancellation/flow control/TLS. Fuzz, interop, benchmark. Implement only with evidence and approval.
+
+#### Definition of Done
+- [ ] Реализованы требования или оформлен обоснованный go/no-go для исследования.
+- [ ] Контракты, README, ограничения, воспроизводимые тесты и CI evidence.
+- [ ] Негативные сценарии, rollback, отдельный PR; production только после approval.
+
