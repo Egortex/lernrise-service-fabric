@@ -1,0 +1,2 @@
+# Применение
+PFT-v2: gateway → test → permission, trace/deadline; результаты через durable AMQP. Node-lite: серверные runtime/workers, lifecycle и ограничение ресурсов; браузерный transport отдельно. Web IDE: управление remote execution environments, identity, scheduling. Presentation App: сервисы совместного редактирования, события; CRDT/OT не входят в LSF. SSO/IdP: workload identity, scopes и policy. Другие приложения: переиспользование SDK без NestJS. Все сценарии — гипотезы, не утверждение о текущем коде.

@@ -1,0 +1,2 @@
+# ADR 0001: SDK-first
+Статус: proposed. Альтернативы: центральный hub, sidecar mesh, прямые вызовы с SDK. Выбор для пилота: SDK + существующий transport, optional control plane. Причины: меньше hops, совместимость с NestJS/RabbitMQ, обратимость. Цена: обновление SDK в сервисах, неоднородность версий. Пересмотреть при polyglot fleet, требованиях transparent policy или измеримой необходимости proxy.
