@@ -6,7 +6,7 @@
 
 - Обследован исходный checkout `C:\Myin\_КОД\test_Nextjs` на ветке `main`.
 - Evidence получен из структуры monorepo, `package.json` приложений и исходников bootstrap, RabbitMQ, SSO и метрик.
-- Не запускались сервисы, нагрузочные тесты и production-инфраструктура; числовой baseline отсутствует до воспроизводимого запуска.
+- Не запускались нагрузочные тесты и production-инфраструктура. Первое последовательное локальное измерение добавлено ниже; оно не заменяет нагрузочный baseline.
 - LSF не заменяет RabbitMQ и не меняет существующую delivery semantics.
 
 ## Наблюдаемая топология
@@ -53,6 +53,17 @@
 - В контекст передаются request/correlation ID; OpenTelemetry добавляется только после появления собственного adapter-а и его тестов.
 - Никаких bearer token из пользовательского SSO; service identity — отдельная задача.
 
+## Измеренный локальный baseline
+
+Измерено **2026-12-18** без изменений PFT-v2, из контейнера `lernrise-local-server-1` в уже работающем локальном Docker Compose окружении. Node.js `v22.21.1`, Docker Engine `26.1.4`; MongoDB, Redis и RabbitMQ уже были запущены. Нагрузка — 30 прогревочных и 300 последовательных запросов на каждый сценарий. Значения включают клиентское измерение `performance.now()` и transport overhead; это не production SLO и не конкурентный load test.
+
+| Сценарий | p50 | p95 | p99 | Mean | Min–max |
+|---|---:|---:|---:|---:|---:|
+| Direct HTTP: `GET micro_test:5001/` | 1.134 ms | 5.602 ms | 13.051 ms | 1.945 ms | 0.574–26.764 ms |
+| Existing AMQP RPC: `myAvailableTests` через NestJS RMQ `test_queue` | 9.405 ms | 15.833 ms | 19.681 ms | 10.137 ms | 5.771–61.635 ms |
+
+AMQP-сценарий использовал существующий handler `micro_test` с payload `{ userOne: { _id: "000000000000000000000000" }, page: 1, limit: 1 }`. Direct HTTP — его root health-like handler. Это разные бизнес-операции, поэтому таблица показывает порядок transport overhead, а не строгое функциональное сравнение. Для сопоставимого LSF-пилота нужен одинаковый read-only контракт `health`/`version` и повторяемая конкурентная нагрузка.
+
 ## Baseline и критерии приёмки
 
 Перед сравнением запускается один и тот же сценарий на локальной Docker-инфраструктуре PFT-v2 и фиксируются версии Node, CPU/RAM, длительность прогрева, payload и число параллельных запросов.
@@ -66,7 +77,9 @@
 | RSS/CPU provider и consumer | измерить | измерить | зафиксированы для сравнения, без утечки при soak-тесте |
 | Trace/correlation coverage | 0 или измерить | измерить | каждый пилотный вызов коррелируется после добавления telemetry |
 
-Минимальный набор проверок: contract test SDK↔NestJS adapter, integration test provider/consumer, timeout/cancellation, overload, недоступный provider и повторный запуск provider. Числовые SLO появляются только после измерения direct HTTP baseline.
+Первичное измерение direct HTTP и AMQP выполнено (issue #17). Следующий шаг — одинаковый read-only контракт и конкурентный/soak сценарий; до него измеренные цифры не являются числовыми SLO.
+
+Минимальный набор проверок: contract test SDK↔NestJS adapter, integration test provider/consumer, timeout/cancellation, overload, недоступный provider и повторный запуск provider.
 
 ## Rollback
 
