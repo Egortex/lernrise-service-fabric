@@ -24,3 +24,7 @@
 - [Структура монорепозитория](docs/REPOSITORY_STRUCTURE.md)
 - [Roadmap реализации: 12 компонентов](docs/IMPLEMENTATION_ROADMAP.md)
 - [Инвентаризация PFT-v2 и baseline пилота](docs/PFT_V2_BASELINE.md)
+
+## Актуальный план
+- [Исполнительный план](docs/EXECUTION_PLAN.md)
+- [Первый релиз v0.1.0](docs/RELEASE_V0_1.md)
